@@ -41,11 +41,17 @@ async def create_package(
     software_component: Optional[str] = None,
     transport_layer: str = "",
     transport: Optional[str] = None,
+    record_changes: Optional[bool] = None,
 ) -> str:
-    """Create a package. Local packages start with $."""
+    """Create a package. Local packages start with $.
+
+    record_changes: default true for every software_component but LOCAL; false for another local
+    component, e.g. ZLOCAL (local ABAP for Cloud Development), which refuses change recording.
+    """
     await run(
         lambda c: c.create_package(
-            name, description, parent, package_type, software_component, transport_layer, transport
+            name, description, parent, package_type, software_component, transport_layer, transport,
+            record_changes,
         )
     )
     return f"Created package {name.upper()}"
