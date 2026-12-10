@@ -1,7 +1,7 @@
 from unittest.mock import MagicMock
 
 import pytest
-from abap_adt_py.exceptions import ActivationError, ObjectLockedError
+from abap_adt_py.exceptions import ActivationError, AuthenticationError, ObjectLockedError
 from mcp import Client
 
 from abap_adt_mcp import app
@@ -120,6 +120,14 @@ async def test_connection_errors_reach_the_model(client):
     result = await call("run_query", query="SELECT * FROM t000")
     assert result.is_error
     assert "Connection to the SAP system failed" in text(result)
+    assert app._client is None
+
+
+async def test_failed_login_drops_session(client):
+    client.run_query.side_effect = AuthenticationError("401 - Login failed: Logon failed", status_code=401)
+    result = await call("run_query", query="SELECT * FROM t000")
+    assert result.is_error
+    assert "Login failed" in text(result)
     assert app._client is None
 
 

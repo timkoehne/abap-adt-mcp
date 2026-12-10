@@ -8,7 +8,7 @@ from urllib.parse import unquote
 import anyio.to_thread
 import requests
 from abap_adt_py.adt_client import AdtClient
-from abap_adt_py.exceptions import ActivationError, AdtError
+from abap_adt_py.exceptions import ActivationError, AdtError, AuthenticationError
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
@@ -95,6 +95,11 @@ async def run(fn: Callable[[AdtClient], T]) -> T:
 
     try:
         return await anyio.to_thread.run_sync(locked)
+    except AuthenticationError as error:
+        # the login failed (abap-adt-py has already retried without the old cookies): the next tool call starts over
+        # with a new session instead of the state of this one
+        reset_client()
+        raise ToolError(error_text(error)) from error
     except AdtError as error:
         raise ToolError(error_text(error)) from error
     except ValueError as error:
