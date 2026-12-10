@@ -10,7 +10,7 @@ resolution-markers = [
 
 [[package]]
 name = "abap-adt-mcp"
-version = "0.3.3"
+version = "0.3.4"
 source = { editable = "." }
 dependencies = [
     { name = "abap-adt-py" },
@@ -25,7 +25,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "abap-adt-py", specifier = ">=0.3.5" },
+    { name = "abap-adt-py", specifier = ">=0.3.6" },
     { name = "mcp", specifier = ">=2.2" },
 ]
 
@@ -37,15 +37,15 @@ dev = [
 
 [[package]]
 name = "abap-adt-py"
-version = "0.3.5"
+version = "0.3.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "requests" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a3/5a/3ee0ab53e0b0abb1b5419a4f64e0b4cd9699f28cef053ccae0f4aeea076d/abap_adt_py-0.3.5.tar.gz", hash = "sha256:817710bd4b82ab15eb7443ecb9011d425aa405768d94600decf329fc8126918e", size = 68877, upload-time = "2026-11-14T10:23:18.79Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/02/92/3c98e381dd67aa3be17527e0172f66f4108797e264485740fc9917e6ab26/abap_adt_py-0.3.6.tar.gz", hash = "sha256:c9d688d3ae01da8a2ae4211158702a540787750684af0a10ce4dc49fc121539c", size = 69252, upload-time = "2026-12-10T14:10:05.37Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1b/43/dd9b9677b0cddcb3c6d93af82d07d23899a366c3de762f4b0c330ba32bb3/abap_adt_py-0.3.5-py3-none-any.whl", hash = "sha256:53c15c14f1601602bef6889b1e3eae9204d6605515544ac4d02ac82cf860177f", size = 84230, upload-time = "2026-11-14T10:23:17.375Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/8f/64e634e3960dc39f0ec8d1eab5ba35d6e257d326f9ab6580c3b6a9ef2c8b/abap_adt_py-0.3.6-py3-none-any.whl", hash = "sha256:e42f6e1751666d3fe3d176f2e29306e8a153a9650606b0b283f851393d81dd0e", size = 84612, upload-time = "2026-12-10T14:10:04.065Z" },
 ]
 
 [[package]]
